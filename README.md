@@ -1,58 +1,298 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MyInfluence
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel platform for connecting **customers** with **influencers** in Sri Lanka. Customers can explore influencer profiles, message creators, receive quotations, and pay invoices online. Influencers manage their profile, chat with clients, and send package or custom quotations.
 
-## About Laravel
+**Repository:** [github.com/sanjayaharshana/my-influencer](https://github.com/sanjayaharshana/my-influencer)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Area | Description |
+|------|-------------|
+| **Authentication** | Register as `customer` or `influencer` (Spatie roles) |
+| **Explore** | Customers browse and filter influencer profiles |
+| **Messaging** | Full-width inbox and chat (text + voice messages) |
+| **Quotations** | Influencers send package or custom quotations with invoice links |
+| **Payments** | PayHere checkout + optional bank transfer confirmation |
+| **Notifications** | In-app notification drawer in the user panel |
+| **Tasks** | Task management module (portal) |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP** 8.3+
+- **Laravel** 13
+- **MySQL / SQLite** (SQLite by default for local dev)
+- **Vite** + Tailwind CSS 4
+- **[nwidart/laravel-modules](https://github.com/nWidart/laravel-modules)** — modular architecture
+- **[spatie/laravel-permission](https://github.com/spatie/laravel-permission)** — roles & permissions
+- **[PayHere](https://www.payhere.lk/)** — payment gateway (Sri Lanka)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Modules
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Module | Alias | Purpose |
+|--------|-------|---------|
+| `Modules/Core` | core | Shared module scaffolding |
+| `Modules/Message` | message | Conversations, messages, voice, quotations |
+| `Modules/Payment` | payment | PayHere integration, payment history, bank transfer |
+| `Modules/Notification` | notification | In-app notifications |
+| `Modules/Tasks` | tasks | Tasks |
+
+Enable or disable modules in `modules_statuses.json`.
+
+---
+
+## Requirements
+
+- PHP **8.3+** with extensions: `ctype`, `curl`, `dom`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`, `tokenizer`, `xml`
+- **Composer** 2.x
+- **Node.js** 18+ and **npm**
+- Database: **SQLite** (default) or **MySQL** / **MariaDB**
+- For PayHere webhooks in local dev: a public URL (e.g. [ngrok](https://ngrok.com/)) pointing to your app
+
+---
+
+## Installation
+
+### 1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone git@github.com:sanjayaharshana/my-influencer.git
+cd my-influencer
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+HTTPS:
 
-## Contributing
+```bash
+git clone https://github.com/sanjayaharshana/my-influencer.git
+cd my-influencer
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Install PHP dependencies
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Environment setup
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Edit `.env` for your environment. Minimum settings:
+
+```env
+APP_NAME=MyInfluence
+APP_URL=http://localhost:8000
+
+# SQLite (default — file created automatically on migrate)
+DB_CONNECTION=sqlite
+
+# Or MySQL
+# DB_CONNECTION=mysql
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+# DB_DATABASE=myinfluence
+# DB_USERNAME=root
+# DB_PASSWORD=
+```
+
+### 4. Database
+
+**SQLite** (recommended for first run):
+
+```bash
+touch database/database.sqlite
+php artisan migrate
+php artisan db:seed
+```
+
+**MySQL:** create the database, set `DB_*` in `.env`, then:
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+The seeder loads banks and creates a sample user (`test@example.com` — check `database/seeders/DatabaseSeeder.php` for the default password from the factory).
+
+### 5. Storage link (profile photos, uploads)
+
+```bash
+php artisan storage:link
+```
+
+### 6. Frontend assets
+
+```bash
+npm install
+npm run build
+```
+
+For development with hot reload:
+
+```bash
+npm run dev
+```
+
+### 7. Run the application
+
+**Option A — one command (server, queue, logs, Vite):**
+
+```bash
+composer dev
+```
+
+**Option B — manual:**
+
+```bash
+php artisan serve
+# In another terminal:
+php artisan queue:listen
+npm run dev
+```
+
+Open [http://localhost:8000](http://localhost:8000).
+
+### Quick setup script
+
+Composer includes a setup script that installs dependencies, copies `.env`, generates the key, migrates, and builds assets:
+
+```bash
+composer setup
+```
+
+---
+
+## PayHere configuration
+
+Online payments use the **Payment** module with a repository pattern (`PaymentGatewayInterface` → `PayHerePaymentGatewayRepository`).
+
+Add to `.env`:
+
+```env
+PAYMENT_GATEWAY=payhere
+PAYMENT_DEFAULT_CURRENCY=LKR
+PAYHERE_MERCHANT_ID=your_merchant_id
+PAYHERE_MERCHANT_SECRET=your_merchant_secret
+PAYHERE_SANDBOX=true
+PAYHERE_USE_JS_SDK=true
+```
+
+1. Create a merchant account at [PayHere](https://www.payhere.lk/).
+2. Use **sandbox** credentials while `PAYHERE_SANDBOX=true`.
+3. In the PayHere merchant dashboard, set the **notify URL** to:
+
+   ```
+   https://your-domain.com/portal/payments/payhere/notify
+   ```
+
+4. For local testing, expose your app with ngrok and set `APP_URL` to the public HTTPS URL.
+
+Without PayHere credentials, customers can still confirm **bank transfer** manually on the quotation invoice.
+
+---
+
+## User roles
+
+| Role | Main capabilities |
+|------|---------------------|
+| **customer** | Explore influencers, messaging, pay quotations |
+| **influencer** | Profile wizard, messaging, send quotations |
+
+Roles are chosen at registration and stored via Spatie Permission.
+
+---
+
+## Key routes
+
+| Route | Description |
+|-------|-------------|
+| `/` | Marketing home |
+| `/login`, `/register` | Authentication |
+| `/portal` | User dashboard |
+| `/portal/explore-influencers` | Influencer discovery (customers) |
+| `/portal/messages` | Message inbox |
+| `/portal/quotations/{uuid}` | Quotation invoice |
+| `/portal/payments` | Payment history |
+| `/portal/influencer-profile` | Influencer profile editor |
+
+Module routes are registered under `Modules/*/routes/web.php`.
+
+---
+
+## Development
+
+```bash
+# Code style
+./vendor/bin/pint
+
+# Tests
+composer test
+# or
+php artisan test
+```
+
+### Module commands
+
+```bash
+# List modules
+php artisan module:list
+
+# Run migrations for all modules (included in artisan migrate)
+php artisan migrate
+```
+
+---
+
+## Project structure (high level)
+
+```
+app/                    # Core app (auth, explore, influencer profile)
+Modules/
+  Message/              # Chat, quotations, voice
+  Payment/              # PayHere, payments table, checkout
+  Notification/         # In-app notifications
+  Tasks/                # Tasks
+  Core/
+config/
+database/migrations/    # App migrations
+public/css|js/          # Message, quotation, explore assets
+resources/views/        # Layouts, auth, portal, explore
+routes/web.php
+```
+
+---
+
+## Environment variables reference
+
+| Variable | Description |
+|----------|-------------|
+| `APP_URL` | Base URL (required for PayHere return/notify URLs) |
+| `DB_*` | Database connection |
+| `PAYHERE_MERCHANT_ID` | PayHere merchant ID |
+| `PAYHERE_MERCHANT_SECRET` | PayHere secret (server-side only) |
+| `PAYHERE_SANDBOX` | `true` for sandbox checkout |
+| `PAYMENT_DEFAULT_CURRENCY` | Default `LKR` |
+
+See `.env.example` for the full list.
+
+---
+
+## Security notes
+
+- Never commit `.env` or PayHere secrets to Git.
+- PayHere `md5sig` is verified on the notify endpoint before marking payments complete.
+- The notify route is excluded from CSRF verification (`bootstrap/app.php`).
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
