@@ -1,0 +1,20 @@
+Influencer profile & participation — acknowledgement
+
+Last updated for internal use — replace this file with counsel-approved terms.
+
+1. Accuracy
+You confirm that details you submit (identity, reach, payouts, banking, and social URLs) are true and yours to disclose. Updates are your responsibility where they materially change how campaigns are run.
+
+2. Platform behaviour
+Collaborations may be routed through MYINFLUENCER.LK tooling. Spam, deceptive claims or unlawful content are forbidden. Disclosure rules for ads and gifting follow applicable law.
+
+3. Payouts
+Payment uses the bank profile you authorize. Incorrect details may delay or fail settlement. Charges, taxes or deductions follow your agreement with the paying party where applicable.
+
+4. Data use
+Operational data supports matching, payouts, and compliance. Do not share partner briefs or confidential materials outside an approved scope.
+
+5. Changes
+This text can be updated by placing a new version in public/agreements/influencer-profile.txt. Continued participation after notice may be treated as acceptance of material updates.
+
+By checking the box on the final step you confirm you have read and agree to the above for purposes of completing your profile.

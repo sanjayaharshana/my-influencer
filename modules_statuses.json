@@ -1,0 +1,7 @@
+{
+    "Core": true,
+    "Tasks": true,
+    "Notification": true,
+    "Message": true,
+    "Payment": true
+}

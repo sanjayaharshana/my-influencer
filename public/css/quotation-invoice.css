@@ -1,0 +1,401 @@
+/* Full width in workspace — no narrow column gap on the right */
+.userpanel-main:has(.up-quotation-invoice-page) {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.up-quotation-invoice-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.up-quotation-invoice {
+    padding: 1rem 1rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.up-quotation-invoice-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.up-quotation-invoice-kicker {
+    margin: 0 0 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b5a878;
+}
+
+.up-quotation-invoice-title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #f5ecd4;
+}
+
+.up-quotation-invoice-meta {
+    margin: 6px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.up-quotation-invoice-parties {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    font-size: 0.78rem;
+    text-align: right;
+}
+
+.up-quotation-invoice-label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.up-quotation-invoice-block {
+    margin-bottom: 1rem;
+}
+
+.up-quotation-invoice-block h2 {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c9a227;
+}
+
+.up-quotation-invoice-dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.up-quotation-invoice-dl > div {
+    display: grid;
+    grid-template-columns: minmax(140px, 38%) 1fr;
+    gap: 8px 12px;
+    align-items: start;
+}
+
+.up-quotation-invoice-dl dt {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.up-quotation-invoice-dl dd {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #f2efe6;
+    line-height: 1.45;
+}
+
+.up-quotation-invoice-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.up-quotation-invoice-tags li {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.18);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #f5ecd4;
+}
+
+.up-quotation-invoice-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 1rem 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    font-size: 0.88rem;
+    color: #e8dcc0;
+}
+
+.up-quotation-invoice-total-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.up-quotation-invoice-total strong {
+    font-size: 1.1rem;
+    color: #f5e08a;
+}
+
+.up-quotation-pay-cta,
+.up-quotation-pay-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.up-quotation-pay-cta i,
+.up-quotation-pay-action i {
+    font-size: 0.68rem;
+}
+
+.up-quotation-pay-cta-form,
+.up-quotation-pay-action-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.up-quotation-pay-bank-transfer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.up-quotation-pay-bank-transfer summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #c9a227;
+}
+
+.up-quotation-pay-bank-transfer[open] summary {
+    margin-bottom: 10px;
+}
+
+.up-quotation-invoice-foot {
+    margin: 0 0 1rem;
+    font-size: 0.74rem;
+}
+
+.up-quotation-flash {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.12);
+    font-size: 0.78rem;
+    color: #e8dcc0;
+}
+
+.up-quotation-status {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.up-quotation-status--paid {
+    background: rgba(76, 175, 80, 0.2);
+    color: #a5d6a7;
+}
+
+.up-quotation-status--pending {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffe082;
+}
+
+.up-quotation-pay-panel {
+    margin: 0 0 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.08);
+}
+
+.up-quotation-pay-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #f5ecd4;
+}
+
+.up-quotation-pay-lead {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #d8d2c4;
+}
+
+.up-quotation-pay-bank {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.up-quotation-pay-bank > div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px;
+}
+
+.up-quotation-pay-bank dt {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.up-quotation-pay-bank dd {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #f2efe6;
+    font-weight: 600;
+}
+
+.up-quotation-pay-note {
+    margin: 0 0 12px;
+    font-size: 0.76rem;
+}
+
+.up-quotation-pay-form {
+    margin: 0;
+}
+
+.up-quotation-invoice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.up-quotation-invoice-actions .btn:not(.up-quotation-pay-action),
+.up-quotation-pay-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: 6px;
+}
+
+.up-quotation-invoice-actions .btn i,
+.up-quotation-pay-submit i {
+    font-size: 0.68rem;
+}
+
+html[data-theme="light"] .up-quotation-invoice {
+    background: #fff;
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .up-quotation-invoice-title {
+    color: var(--text);
+}
+
+html[data-theme="light"] .up-quotation-invoice-dl dd {
+    color: var(--text);
+}
+
+@media (max-width: 640px) {
+    .up-quotation-invoice-parties {
+        text-align: left;
+        width: 100%;
+    }
+
+    .up-quotation-invoice-dl > div {
+        grid-template-columns: 1fr;
+    }
+
+    .up-quotation-pay-bank > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .userpanel-sidebar,
+    .userpanel-help,
+    .userpanel-topbar,
+    .userpanel-flash,
+    .no-print,
+    .up-quotation-pay-panel,
+    .up-quotation-flash {
+        display: none !important;
+    }
+
+    .userpanel-shell,
+    .userpanel-stage,
+    .userpanel-stage-body,
+    .userpanel-workspace,
+    .userpanel-main {
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+    }
+
+    .up-quotation-invoice-page {
+        max-width: none;
+    }
+
+    .up-quotation-invoice {
+        border: none;
+        box-shadow: none;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .up-quotation-invoice-title,
+    .up-quotation-invoice-dl dd,
+    .up-quotation-pay-lead {
+        color: #000 !important;
+    }
+
+    .up-quotation-invoice-total {
+        border: 1px solid #ccc;
+        background: #f5f5f5 !important;
+    }
+}
